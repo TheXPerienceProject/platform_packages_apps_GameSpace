@@ -515,21 +515,55 @@
                 </LinearLayout>
 
                 <!-- MEMC / Frame Interpolation toggle (auto-hidden when unsupported) -->
-                <TextView
+                <LinearLayout
                     android:id="@+id/btn_memc_toggle"
                     android:layout_width="match_parent"
-                    android:layout_height="32dp"
-                    android:background="@drawable/bg_mode_normal"
+                    android:layout_height="44dp"
+                    android:background="@drawable/bg_memc_row_off"
                     android:clickable="true"
                     android:focusable="true"
-                    android:fontFamily="monospace"
-                    android:gravity="center"
-                    android:padding="4dp"
-                    android:text="@string/gs_memc_off"
-                    android:textColor="#888888"
-                    android:textSize="10sp"
-                    android:textStyle="bold"
-                    android:visibility="gone" />
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingHorizontal="12dp"
+                    android:visibility="gone">
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/memc_title"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="monospace"
+                            android:text="MEMC"
+                            android:textColor="#FFFFFF"
+                            android:textSize="11sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/memc_subtitle"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Frame interpolation"
+                            android:textColor="#888888"
+                            android:textSize="9sp" />
+                    </LinearLayout>
+
+                    <TextView
+                        android:id="@+id/memc_switch_pill"
+                        android:layout_width="46dp"
+                        android:layout_height="24dp"
+                        android:background="@drawable/bg_memc_switch_off"
+                        android:fontFamily="monospace"
+                        android:gravity="center"
+                        android:text="OFF"
+                        android:textColor="#CCCCCC"
+                        android:textSize="9sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
             </LinearLayout>
         </FrameLayout>
     </androidx.cardview.widget.CardView>

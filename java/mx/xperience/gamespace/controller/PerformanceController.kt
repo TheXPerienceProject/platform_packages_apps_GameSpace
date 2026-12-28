@@ -83,7 +83,9 @@ class PerformanceController(private val context: Context) {
     private lateinit var btnBalanced: TextView
     private lateinit var btnPerf: TextView
     private lateinit var btnTurbo: TextView
-    private var btnMemcToggle: TextView? = null
+    private var btnMemcToggle: View? = null
+    private var memcSwitchPill: TextView? = null
+    private var memcSubtitle: TextView? = null
 
     private val sysfsController = SysfsController()
     private val memcController = MemcController()
@@ -114,6 +116,8 @@ class PerformanceController(private val context: Context) {
         btnPerf = view.findViewById(R.id.btn_performance)
         btnTurbo = view.findViewById(R.id.btn_turbo)
         btnMemcToggle = view.findViewById(R.id.btn_memc_toggle)
+        memcSwitchPill = view.findViewById(R.id.memc_switch_pill)
+        memcSubtitle = view.findViewById(R.id.memc_subtitle)
         panelView = view
 
         //drag
@@ -170,12 +174,19 @@ class PerformanceController(private val context: Context) {
     }
 
     private fun updateMemcUI(enabled: Boolean) {
-        btnMemcToggle?.apply {
-            text = context.getString(if (enabled) R.string.gs_memc_on else R.string.gs_memc_off)
-            setTextColor(Color.parseColor(if (enabled) "#00FFFF" else "#888888"))
+        btnMemcToggle?.background = context.getDrawable(
+            if (enabled) R.drawable.bg_memc_row_on else R.drawable.bg_memc_row_off
+        )
+        memcSwitchPill?.apply {
+            text = if (enabled) "ON" else "OFF"
+            setTextColor(Color.parseColor(if (enabled) "#001018" else "#CCCCCC"))
             background = context.getDrawable(
-                if (enabled) R.drawable.bg_mode_selected else R.drawable.bg_mode_normal
+                if (enabled) R.drawable.bg_memc_switch_on else R.drawable.bg_memc_switch_off
             )
+        }
+        memcSubtitle?.apply {
+            text = if (enabled) "Tap to disable" else "Tap to enable"
+            setTextColor(Color.parseColor(if (enabled) "#80E8FF" else "#888888"))
         }
     }
 
