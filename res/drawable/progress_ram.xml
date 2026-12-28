@@ -3,23 +3,64 @@
       Copyright (C) 2026 The XPerience Project
       SPDX-License-Identifier: Apache-2.0
  -->
-<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt">
+
+    <!-- Track de fondo -->
     <item android:id="@android:id/background">
-        <shape>
-            <corners android:radius="2dp" />
-            <solid android:color="#333333" />
+        <shape android:shape="rectangle">
+            <corners android:radius="3dp" />
+            <solid android:color="#241E30" />
+            <stroke
+                android:width="0.6dp"
+                android:color="#3A2E4D" />
         </shape>
     </item>
+
+    <!-- Barra de progreso con gradiente neón multi-stop -->
     <item android:id="@android:id/progress">
         <clip>
-            <shape>
-                <corners android:radius="2dp" />
-                <gradient
-                    android:startColor="#FFD700"
-                    android:centerColor="#FFA500"
-                    android:endColor="#FF6347"
-                    android:angle="0" />
-            </shape>
+            <vector
+                android:width="100dp"
+                android:height="10dp"
+                android:viewportWidth="100"
+                android:viewportHeight="10">
+
+                <!-- Glow exterior suave (se recorta al nivel de progreso) -->
+                <path
+                    android:pathData="M4,2 H96 A2,2 0 0 1 98,4 V6 A2,2 0 0 1 96,8 H4 A2,2 0 0 1 2,6 V4 A2,2 0 0 1 4,2 Z"
+                    android:strokeColor="#55FF6B00"
+                    android:strokeWidth="2.2"
+                    android:strokeLineJoin="round" />
+
+                <!-- Relleno principal con gradiente de 4 paradas -->
+                <path
+                    android:pathData="M3,1 H97 A3,3 0 0 1 100,4 V6 A3,3 0 0 1 97,9 H3 A3,3 0 0 1 0,6 V4 A3,3 0 0 1 3,1 Z">
+                    <aapt:attr name="android:fillColor">
+                        <gradient
+                            android:type="linear"
+                            android:startX="0"
+                            android:startY="5"
+                            android:endX="100"
+                            android:endY="5">
+                            <item android:color="#FFB800" android:offset="0.0" />
+                            <item android:color="#FF8A00" android:offset="0.35" />
+                            <item android:color="#FF2A85" android:offset="0.72" />
+                            <item android:color="#FF3B30" android:offset="1.0" />
+                        </gradient>
+                    </aapt:attr>
+                </path>
+
+                <!-- Highlight superior para dar volumen -->
+                <path
+                    android:pathData="M4,2.2 H96"
+                    android:strokeColor="#66FFFFFF"
+                    android:strokeWidth="0.8"
+                    android:strokeLineCap="round" />
+            </vector>
         </clip>
     </item>
+
+    <!-- Ticks segmentados encima -->
+    <item android:drawable="@drawable/ram_ticks" />
 </layer-list>

@@ -135,7 +135,7 @@
                             <mx.xperience.gamespace.view.WaveView
                                 android:id="@+id/cpu_chart"
                                 android:layout_width="match_parent"
-                                android:layout_height="30dp"
+                                android:layout_height="34dp"
                                 android:layout_marginBottom="6dp" />
 
                             <!-- Valor y temperatura - COMPACTO -->
@@ -218,7 +218,7 @@
                             <mx.xperience.gamespace.view.WaveView
                                 android:id="@+id/gpu_chart"
                                 android:layout_width="match_parent"
-                                android:layout_height="30dp"
+                                android:layout_height="34dp"
                                 android:layout_marginBottom="6dp" />
 
                             <!-- Valor y temperatura - COMPACTO -->
@@ -355,8 +355,8 @@
                                 android:id="@+id/ram_progress"
                                 style="?android:attr/progressBarStyleHorizontal"
                                 android:layout_width="match_parent"
-                                android:layout_height="3dp"
-                                android:layout_marginBottom="6dp"
+                                android:layout_height="8dp"
+                                android:layout_marginBottom="5dp"
                                 android:progressDrawable="@drawable/progress_ram" />
 
                             <!-- Valores RAM - COMPACTOS -->
