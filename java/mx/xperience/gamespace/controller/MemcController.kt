@@ -40,7 +40,9 @@ class MtkMemcBackend : MemcBackend {
         return try {
             val node = File(MFRC_ACTIVE_NODE)
             if (!node.exists() || !node.canWrite()) return false
-            node.writeText(if (enabled) "1" else "0")
+            val value = if (enabled) "1" else "0"
+            node.writeText(value)
+            Log.i(TAG, "Set MTK MFRC to $value")
             true
         } catch (e: Exception) {
             Log.w(TAG, "Failed to set MTK MFRC to $enabled", e)

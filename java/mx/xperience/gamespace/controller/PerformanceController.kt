@@ -87,6 +87,12 @@ class PerformanceController(private val context: Context) {
 
     private val sysfsController = SysfsController()
     private val memcController = MemcController()
+    private val memcHandler = Handler(Looper.getMainLooper())
+    private val memcDisableRunnable = Runnable {
+        if (currentGame == null && memcController.isSupported()) {
+            memcController.setEnabled(false)
+        }
+    }
 
     private val prefs: SharedPreferences by lazy {
         val directBootContext = context.createDeviceProtectedStorageContext()
@@ -152,6 +158,7 @@ class PerformanceController(private val context: Context) {
                 setOnClickListener {
                     val next = !prefs.getBoolean(PREF_MEMC_ENABLED, false)
                     prefs.edit().putBoolean(PREF_MEMC_ENABLED, next).apply()
+                    memcHandler.removeCallbacks(memcDisableRunnable)
                     memcController.setEnabled(next)
                     updateMemcUI(next)
                 }
@@ -174,6 +181,7 @@ class PerformanceController(private val context: Context) {
 
     companion object {
         private const val PREF_MEMC_ENABLED = "memc_enabled"
+        private const val MEMC_EXIT_DELAY_MS = 30_000L
     }
 
     /**
@@ -214,6 +222,7 @@ class PerformanceController(private val context: Context) {
         currentGame = pkg
         updateGameName(pkg)
         setMode(PerformanceMode.PERFORMANCE)
+        memcHandler.removeCallbacks(memcDisableRunnable)
         if (memcController.isSupported() && prefs.getBoolean(PREF_MEMC_ENABLED, false)) {
             memcController.setEnabled(true)
             updateMemcUI(true)
@@ -230,7 +239,8 @@ class PerformanceController(private val context: Context) {
         currentGame = null
         panelView.findViewById<TextView>(R.id.game_name).text = ""
         if (memcController.isSupported()) {
-            memcController.setEnabled(false)
+            memcHandler.removeCallbacks(memcDisableRunnable)
+            memcHandler.postDelayed(memcDisableRunnable, MEMC_EXIT_DELAY_MS)
         }
         setMode(PerformanceMode.BALANCED)
         stopFpsUpdates()
@@ -291,6 +301,10 @@ class PerformanceController(private val context: Context) {
 
     fun release() {
         stopFpsUpdates()
+        memcHandler.removeCallbacks(memcDisableRunnable)
+        if (memcController.isSupported()) {
+            memcController.setEnabled(false)
+        }
         perfManager.release()
     }
 
