@@ -29,4 +29,6 @@
     <string name="gs_battery_full">Full</string>
     <string name="gs_battery_not_charging">Not charging</string>
     <string name="gs_battery_unknown">Unknown</string>
+    <string name="gs_memc_on">MEMC: ON</string>
+    <string name="gs_memc_off">MEMC: OFF</string>
 </resources>

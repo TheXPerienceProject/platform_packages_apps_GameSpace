@@ -13,7 +13,7 @@
     <androidx.cardview.widget.CardView
         android:id="@+id/panel_background"
         android:layout_width="350dp"
-        android:layout_height="340dp"
+        android:layout_height="wrap_content"
         android:layout_gravity="top|end"
         app:cardBackgroundColor="@android:color/transparent"
         android:layout_marginEnd="24dp"
@@ -520,6 +520,23 @@
                         android:fontFamily="monospace"
                         android:padding="4dp" />
                 </LinearLayout>
+
+                <!-- MEMC / Frame Interpolation toggle (auto-hidden when unsupported) -->
+                <TextView
+                    android:id="@+id/btn_memc_toggle"
+                    android:layout_width="match_parent"
+                    android:layout_height="32dp"
+                    android:background="@drawable/bg_mode_normal"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:fontFamily="monospace"
+                    android:gravity="center"
+                    android:padding="4dp"
+                    android:text="@string/gs_memc_off"
+                    android:textColor="#888888"
+                    android:textSize="10sp"
+                    android:textStyle="bold"
+                    android:visibility="gone" />
             </LinearLayout>
         </FrameLayout>
     </androidx.cardview.widget.CardView>

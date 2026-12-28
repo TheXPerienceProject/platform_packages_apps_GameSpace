@@ -83,8 +83,10 @@ class PerformanceController(private val context: Context) {
     private lateinit var btnBalanced: TextView
     private lateinit var btnPerf: TextView
     private lateinit var btnTurbo: TextView
+    private var btnMemcToggle: TextView? = null
 
     private val sysfsController = SysfsController()
+    private val memcController = MemcController()
 
     private val prefs: SharedPreferences by lazy {
         val directBootContext = context.createDeviceProtectedStorageContext()
@@ -105,6 +107,7 @@ class PerformanceController(private val context: Context) {
         btnBalanced = view.findViewById(R.id.btn_balanced)
         btnPerf = view.findViewById(R.id.btn_performance)
         btnTurbo = view.findViewById(R.id.btn_turbo)
+        btnMemcToggle = view.findViewById(R.id.btn_memc_toggle)
         panelView = view
 
         //drag
@@ -141,6 +144,36 @@ class PerformanceController(private val context: Context) {
             setMode(PerformanceMode.TURBO, true)
         }
 
+        btnMemcToggle?.apply {
+            if (memcController.isSupported()) {
+                visibility = View.VISIBLE
+                val savedEnabled = prefs.getBoolean(PREF_MEMC_ENABLED, false)
+                updateMemcUI(savedEnabled)
+                setOnClickListener {
+                    val next = !prefs.getBoolean(PREF_MEMC_ENABLED, false)
+                    prefs.edit().putBoolean(PREF_MEMC_ENABLED, next).apply()
+                    memcController.setEnabled(next)
+                    updateMemcUI(next)
+                }
+            } else {
+                visibility = View.GONE
+            }
+        }
+
+    }
+
+    private fun updateMemcUI(enabled: Boolean) {
+        btnMemcToggle?.apply {
+            text = context.getString(if (enabled) R.string.gs_memc_on else R.string.gs_memc_off)
+            setTextColor(Color.parseColor(if (enabled) "#00FFFF" else "#888888"))
+            background = context.getDrawable(
+                if (enabled) R.drawable.bg_mode_selected else R.drawable.bg_mode_normal
+            )
+        }
+    }
+
+    companion object {
+        private const val PREF_MEMC_ENABLED = "memc_enabled"
     }
 
     /**
@@ -181,6 +214,10 @@ class PerformanceController(private val context: Context) {
         currentGame = pkg
         updateGameName(pkg)
         setMode(PerformanceMode.PERFORMANCE)
+        if (memcController.isSupported() && prefs.getBoolean(PREF_MEMC_ENABLED, false)) {
+            memcController.setEnabled(true)
+            updateMemcUI(true)
+        }
     }
 
     /**
@@ -192,6 +229,9 @@ class PerformanceController(private val context: Context) {
         fpsMonitor.stop()
         currentGame = null
         panelView.findViewById<TextView>(R.id.game_name).text = ""
+        if (memcController.isSupported()) {
+            memcController.setEnabled(false)
+        }
         setMode(PerformanceMode.BALANCED)
         stopFpsUpdates()
     }
